@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f5f8fc">
+  <title>ShifokorTop — Doctor Finder</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#" aria-label="ShifokorTop">
+      <span class="brand-mark" aria-hidden="true">+</span>
+      <span>Shifokor<span class="brand-accent">Top</span></span>
+    </a>
+    <div class="global-controls">
+      <label class="sr-only" for="language-select" data-i18n="language">Til</label>
+      <select id="language-select" aria-label="Language">
+        <option value="uz">O‘zbekcha</option>
+        <option value="en">English</option>
+        <option value="ru">Русский</option>
+      </select>
+      <button id="theme-toggle" class="button button-outline theme-toggle" type="button" aria-pressed="false">
+        <span id="theme-icon" aria-hidden="true">☾</span>
+        <span id="theme-label">Tungi rejim</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="page-shell">
+    <section id="auth-section" class="auth-layout">
+      <div class="welcome-panel">
+        <p class="eyebrow" data-i18n="welcomeEyebrow">ISHONCHLI TIBBIY YORDAM</p>
+        <h1 data-i18n="welcomeTitle">Kerakli shifokorni topish endi oson.</h1>
+        <p data-i18n="welcomeDescription">Mutaxassislarni ko‘ring, ular bilan bog‘laning va sog‘lig‘ingizga e’tibor qarating.</p>
+        <div class="welcome-points">
+          <span><span aria-hidden="true">✓</span><span data-i18n="welcomePoint1">Mutaxassislar katalogi</span></span>
+          <span><span aria-hidden="true">✓</span><span data-i18n="welcomePoint2">To‘g‘ridan-to‘g‘ri xabar yuborish</span></span>
+          <span><span aria-hidden="true">✓</span><span data-i18n="welcomePoint3">Ma’lumotlar faqat qurilmangizda saqlanadi</span></span>
+        </div>
+      </div>
+
+      <div class="panel auth-card">
+        <div class="section-heading">
+          <p class="eyebrow" data-i18n="authEyebrow">XUSH KELIBSIZ</p>
+          <h2 data-i18n="authTitle">Hisobingizga kiring</h2>
+          <p data-i18n="authDescription">Davom etish uchun ma’lumotlaringizni kiriting.</p>
+        </div>
+        <form id="auth-form">
+          <label for="auth-role" data-i18n="roleLabel">Siz kimsiz?</label>
+          <select id="auth-role" name="role" required>
+            <option value="seeker" data-i18n="roleSeeker">Shifokor qidiruvchi</option>
+            <option value="doctor" data-i18n="roleDoctor">Shifokor</option>
+          </select>
+
+          <label for="auth-name" data-i18n="nameLabel">Ism va familiya</label>
+          <input id="auth-name" name="name" type="text" autocomplete="name" placeholder="Ism va familiyangiz" data-i18n-placeholder="namePlaceholder" required>
+
+          <label for="auth-phone" data-i18n="phoneLabel">Telefon raqami</label>
+          <input id="auth-phone" name="phone" type="tel" autocomplete="tel" placeholder="+998 90 123 45 67" required>
+
+          <div id="doctor-fields" class="doctor-fields" hidden>
+            <label for="auth-specialty" data-i18n="specialtyLabel">Shifokor turi / mutaxassisligi</label>
+            <select id="auth-specialty" name="specialty">
+              <option value="" data-i18n="chooseSpecialty">Mutaxassislikni tanlang</option>
+              <option value="Kardiolog" data-specialty="Kardiolog">Kardiolog</option>
+              <option value="Stomatolog" data-specialty="Stomatolog">Stomatolog</option>
+              <option value="Pediatr" data-specialty="Pediatr">Pediatr</option>
+              <option value="Nevrolog" data-specialty="Nevrolog">Nevrolog</option>
+              <option value="Dermatolog" data-specialty="Dermatolog">Dermatolog</option>
+              <option value="Terapevt" data-specialty="Terapevt">Terapevt</option>
+              <option value="Xirurg" data-specialty="Xirurg">Xirurg</option>
+            </select>
+
+            <label for="auth-experience" data-i18n="experienceLabel">Ish tajribasi (yil)</label>
+            <input id="auth-experience" name="experience" type="number" min="0" max="80" placeholder="Masalan, 8" data-i18n-placeholder="experiencePlaceholder">
+
+            <label for="auth-colleague" data-i18n="colleagueLabel">Hamkasb / hamshifokor (ixtiyoriy)</label>
+            <input id="auth-colleague" name="colleague" type="text" placeholder="Ismi" data-i18n-placeholder="colleagueNamePlaceholder">
+            <input id="auth-colleague-phone" name="colleaguePhone" type="tel" placeholder="Hamkasb telefoni" data-i18n-placeholder="colleaguePhonePlaceholder">
+
+            <label for="auth-bio" data-i18n="bioLabel">Qisqacha ma’lumot (Bio)</label>
+            <textarea id="auth-bio" name="bio" rows="3" maxlength="500" placeholder="Tajribangiz va yo‘nalishingiz haqida" data-i18n-placeholder="bioPlaceholder"></textarea>
+          </div>
+
+          <p id="auth-error" class="form-message" role="alert" hidden></p>
+          <button class="button button-primary button-full" type="submit" data-i18n="authSubmit">Kirish / Ro‘yxatdan o‘tish</button>
+          <p class="form-hint" data-i18n="authHint">Shu telefon raqami bilan qayta kirsangiz, hisobingiz ochiladi.</p>
+        </form>
+      </div>
+    </section>
+
+    <section id="seeker-section" class="app-section" hidden>
+      <div class="dashboard-header">
+        <div>
+          <p class="eyebrow" data-i18n="directoryEyebrow">SHIFOKORLAR KATALOGI</p>
+          <h1><span data-i18n="hello">Salom</span>, <span id="seeker-name"></span>!</h1>
+          <p class="muted" data-i18n="seekerIntro">O‘zingizga mos mutaxassisni toping va bog‘laning.</p>
+        </div>
+        <button class="button button-outline logout-button" type="button" data-logout data-i18n="logout">Chiqish</button>
+      </div>
+
+      <div id="seeker-filter-bar" class="panel filters-panel">
+        <div class="filter-copy">
+          <h2 data-i18n="searchDoctors">Shifokor qidirish</h2>
+          <p class="muted" data-i18n="searchHint">Mutaxassislik, ism, hamkasb yoki telefon orqali qidiring.</p>
+        </div>
+        <div class="filter-controls">
+          <label class="sr-only" for="specialty-filter" data-i18n="specialtyFilterLabel">Mutaxassislik bo‘yicha filtr</label>
+          <select id="specialty-filter">
+            <option value="" data-i18n="allSpecialties">Barcha mutaxassisliklar</option>
+            <option value="Kardiolog" data-specialty="Kardiolog">Kardiolog</option>
+            <option value="Stomatolog" data-specialty="Stomatolog">Stomatolog</option>
+            <option value="Pediatr" data-specialty="Pediatr">Pediatr</option>
+            <option value="Nevrolog" data-specialty="Nevrolog">Nevrolog</option>
+            <option value="Dermatolog" data-specialty="Dermatolog">Dermatolog</option>
+            <option value="Terapevt" data-specialty="Terapevt">Terapevt</option>
+            <option value="Xirurg" data-specialty="Xirurg">Xirurg</option>
+          </select>
+          <label class="sr-only" for="doctor-search" data-i18n="doctorSearchLabel">Ism, hamkasb yoki telefon bo‘yicha qidiruv</label>
+          <input id="doctor-search" type="search" placeholder="Ism, hamkasb yoki telefon" data-i18n-placeholder="doctorSearchPlaceholder">
+        </div>
+      </div>
+
+      <div id="doctors-grid" class="doctors-grid" aria-live="polite"></div>
+      <section class="my-messages-section">
+        <div class="inbox-heading">
+          <div>
+            <p class="eyebrow" data-i18n="myMessagesEyebrow">MULOQOTLAR</p>
+            <h2 data-i18n="myMessagesTitle">Mening xabarlarim va shifokor javoblari</h2>
+          </div>
+        </div>
+        <div id="seeker-messages" class="messages-inbox" aria-live="polite"></div>
+      </section>
+    </section>
+
+    <section id="doctor-section" class="app-section" hidden>
+      <div class="dashboard-header">
+        <div>
+          <p class="eyebrow" data-i18n="doctorCabinet">SHIFOKOR KABINETI</p>
+          <h1><span data-i18n="welcome">Xush kelibsiz</span>, <span id="doctor-name"></span>!</h1>
+          <p class="muted" data-i18n="doctorIntro">Profilingiz va sizga kelgan murojaatlar.</p>
+        </div>
+        <button class="button button-outline logout-button" type="button" data-logout data-i18n="logout">Chiqish</button>
+      </div>
+
+      <article id="doctor-profile" class="panel doctor-profile"></article>
+      <div class="inbox-heading">
+        <div>
+          <p class="eyebrow" data-i18n="inboxEyebrow">MUROJAATLAR</p>
+          <h2 data-i18n="inboxTitle">Kiruvchi xabarlar</h2>
+        </div>
+        <span id="inbox-count" class="count-badge">0 ta xabar</span>
+      </div>
+      <div id="messages-inbox" class="messages-inbox" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <div id="message-modal" class="modal" hidden>
+    <div class="modal-backdrop" data-close-modal></div>
+    <section class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <button class="modal-close" type="button" aria-label="Oynani yopish" data-close-modal data-i18n-aria-label="closeDialog">&times;</button>
+      <p class="eyebrow" data-i18n="contactDoctor">SHIFOKORGA MUROJAAT</p>
+      <h2 id="modal-title" data-i18n="sendMessage">Xabar yuborish</h2>
+      <p id="modal-doctor-name" class="muted"></p>
+      <form id="message-form">
+        <label for="message-text" data-i18n="messageLabel">Xabar matni</label>
+        <textarea id="message-text" name="message" rows="5" maxlength="2000" placeholder="Murojaatingizni yozing..." data-i18n-placeholder="messagePlaceholder" required></textarea>
+        <p id="message-error" class="form-message" role="alert" hidden></p>
+        <button class="button button-primary button-full" type="submit" data-i18n="sendMessage">Xabarni yuborish</button>
+      </form>
+    </section>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>
